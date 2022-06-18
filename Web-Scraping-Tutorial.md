@@ -1,14 +1,14 @@
-### WEB SCRAPING TUTORIAL
-###   _by Justin Yeary_
+# WEB SCRAPING TUTORIAL
+#   _by Justin Yeary_
 
-## REQUIREMENTS:
+### REQUIREMENTS:
    1) [Ammonite scripting package](https://ammonite.io/#ScalaScripts)
    2) [Jsoup web scraping for Scala](https://www.lihaoyi.com/post/ScrapingWebsitesusingScalaandJsoup.html)
    3) Scala properly configured in Linux terminal
 
 _**NOTE: The code I present to you here was the result of hours of experimentation, frustration, and messing around in the terminal. Sometimes this results in me making new variables; for example, **mytags** and **mytags2**. I jump around with variable numbers in my code because I printed my terminal output when all was said and done, and then parsed it and shared with you only the code that actually works. So if the variable names seem to jump around a bit, that's why. The overall logic works, and I have gone back and cleaned up the inputs.**_
 
-## OVERVIEW:
+### OVERVIEW:
 The overall goal here is to use Ammonite to run Scala as a scripting language to scrape the census bureau's FTP servers to download all 53 state/territory census files for 2020, 2010 and 2000. I will demonstrate how this is accomplished for the 2020 census bureau FTP server. There are slight alterations for 2010 and 2000, but overall the same strategy applies.
 
 First, open up your Linux terminal and run Ammonite. Then import Jsoup library and other packages. Use the following commands:
