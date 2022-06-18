@@ -15,10 +15,18 @@ First, open up your Linux terminal and run Ammonite. Then import Jsoup library a
 
 `amm`
 `import $ivy.$                       , org.jsoup._`
-`import collection.JavaConverters._     #you will need this to convert between Lists and Array Buffers`
-`import scala.language.postfixOps       #Not sure why this is needed but the scripts wouldn't run correctly without it`
-`import java.net.URL                    #You need this to tell Scala to treat URL as unique object`
-`import java.io.File                    #You need this to actually download the zip files from the website`
+
+`import collection.JavaConverters._
+
+#Not sure why this is needed but the scripts wouldn't run correctly without it`
+`import scala.language.postfixOps
+
+#You need this to tell Scala to treat URL as unique object`
+`import java.net.URL                    
+
+#You need this to actually download the zip files from the website`
+`import java.io.File                    
+
 `import sys.process._   `                
 
 
