@@ -1,19 +1,19 @@
 # WEB SCRAPING TUTORIAL
 _by Justin Yeary_
 
-REQUIREMENTS:
+REQUIREMENTS
    1) [Ammonite scripting package](https://ammonite.io/#ScalaScripts)
    2) [Jsoup web scraping for Scala](https://www.lihaoyi.com/post/ScrapingWebsitesusingScalaandJsoup.html)
    3) Scala properly configured in Linux terminal
 
 _NOTE: The code I present to you here was the result of hours of experimentation, frustration, and messing around in the terminal. Sometimes this results in me making new variables; for example, `mytags` and `mytags2`. I jump around with variable numbers in my code because I printed my terminal output when all was said and done, and then parsed it and shared with you only the code that actually works. So if the variable names seem to jump around a bit, that's why. The overall logic works, and I have gone back and cleaned up the inputs._
 
-## OVERVIEW:
+## OVERVIEW
 The overall goal here is to use Ammonite to run Scala as a scripting language to scrape the census bureau's FTP servers to download all 53 state/territory census files for 2020, 2010 and 2000. I will demonstrate how this is accomplished for the 2020 census bureau FTP server. There are slight alterations for 2010 and 2000, but overall the same strategy applies.
 
 First, open up your Linux terminal and run Ammonite. Then import Jsoup library and other packages. Use the following commands:
 
-## SETUP:
+## SETUP
 
 ```scala
 amm
@@ -55,14 +55,16 @@ census_url: String = "https://www2.census.gov/programs-surveys/decennial/2020/da
 val zip_links = for (link <- state_links2) yield Jsoup.connect(link).get()
 ```
 
-## DOWNLOADING THE ZIPS:
+## DOWNLOADING THE ZIPS
 
 To summarize where we're at so far: we got the HTML tags of all of our websites, we removed the tags and extracted pure string values, and then appended those strings onto the end of the FTP server URL to get an array containing URLs for every state and territory. We now need to repeat this process again, except we're doing it for all 53 states. This is accomplished in much the same way, so I will lay out the code in bulk and explain further.
+
 ```scala
 val mytags2 = for (hyperlink <- zip_links) yield hyperlink.select("tbody tr:eq(3) td a")
 val testing = for (x <- mytags2) yield (x.text)
 zipfiles = for (i <- Range(0,52)) yield state_links2(i).concat(testing(i))
 ```
+
 In the first part of our code, we only had 1 URL to modify in 53 separate ways. In this next part, we have 53 unique URLs to modify. Thus we make extensive use of for-comprehensions. (_Authors note - Scala truly is a great language for this kind of work! I'd web scrape in Scala over Python any day of the week! - JY_) The first line of code creates an array buffer of string values containing the base URLs for all 53 state/territories. Then the second value testing yields an array buffer containing the portions of the URL for each state/territory that will be appended onto their respective base URLs. Finally, # **zipfiles** returns us another array buffer where we append all the values from testing onto all of the values from mytags2 to get a complete URL that leads to the ZIP file containing our payload (spreadsheets with census data)! The only remaining task is to actually download the ZIP files.
 
 In order to accomplish this, I borrowed a chunk of code from Rizwan Kaiser (https://medium.com/@rqaiserr/download-files-from-the-web-using-scala-a20afe0b2446):
