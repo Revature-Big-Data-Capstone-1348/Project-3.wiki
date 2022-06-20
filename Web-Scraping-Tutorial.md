@@ -1,40 +1,42 @@
-# WEB SCRAPING TUTORIAL
-#   _by Justin Yeary_
+WEB SCRAPING TUTORIAL
+  by Justin Yeary
 
-### REQUIREMENTS:
+REQUIREMENTS:
    1) [Ammonite scripting package](https://ammonite.io/#ScalaScripts)
    2) [Jsoup web scraping for Scala](https://www.lihaoyi.com/post/ScrapingWebsitesusingScalaandJsoup.html)
    3) Scala properly configured in Linux terminal
 
 _**NOTE: The code I present to you here was the result of hours of experimentation, frustration, and messing around in the terminal. Sometimes this results in me making new variables; for example, **mytags** and **mytags2**. I jump around with variable numbers in my code because I printed my terminal output when all was said and done, and then parsed it and shared with you only the code that actually works. So if the variable names seem to jump around a bit, that's why. The overall logic works, and I have gone back and cleaned up the inputs.**_
 
-### OVERVIEW:
+# OVERVIEW:
 The overall goal here is to use Ammonite to run Scala as a scripting language to scrape the census bureau's FTP servers to download all 53 state/territory census files for 2020, 2010 and 2000. I will demonstrate how this is accomplished for the 2020 census bureau FTP server. There are slight alterations for 2010 and 2000, but overall the same strategy applies.
 
 First, open up your Linux terminal and run Ammonite. Then import Jsoup library and other packages. Use the following commands:
 
+## SETUP:
 `amm`
 `import $ivy.$                       , org.jsoup._`
+`import collection.JavaConverters._`
 
-`import collection.JavaConverters._
+Not sure why this is needed but the scripts wouldn't run correctly without it
+`import scala.language.postfixOps`
 
-#Not sure why this is needed but the scripts wouldn't run correctly without it`
-`import scala.language.postfixOps
+You need this to tell Scala to treat URL as unique object
+`import java.net.URL`                    
 
-#You need this to tell Scala to treat URL as unique object`
-`import java.net.URL                    
+You need this to actually download the zip files from the website
+`import java.io.File`                    
+`import sys.process._`                
 
-#You need this to actually download the zip files from the website`
-`import java.io.File                    
+# SCRAPING TUTORIAL:
 
-`import sys.process._   `                
-
+## Navigate to each individual states FTP host
 
 The first step is to turn the FTP server (https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/) into an HTML object in order to begin parsing it. We use the following code:
 
 `val doc = Jsoup.connect("https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/").get()`
 
-This command will return some text that looks exactly as you would expect the HTML tags of a website to look like. If we investigate the website, we see that the relevant links we want are contained in the a tags that are nested as follows: <tbody><tr><td><a>~<a>~<a>... (the ~ denote sibling relationship). Therefore our next set is to parse our document down to a collection of these a tags. You accomplish this as follows:
+This command will return some text that looks exactly as you would expect the HTML tags of a website to look like. If we investigate the website, we see that the relevant links we want are contained in the a tags that are nested as follows: `<tbody><tr><td><a>~<a>~<a> `(the ~ denote sibling relationship). Therefore our next set is to parse our document down to a collection of these a tags. You accomplish this as follows:
 
 `val states = doc.select("tbody tr td a").asScala`
 
@@ -46,6 +48,8 @@ This returns another array buffer consisting of String objects. Next, we create 
 
 `census_url: String = "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/"`
 `val zip_links = for (link <- state_links2) yield Jsoup.connect(link).get()`
+
+## DOWNLOADING THE ZIPS:
 
 To summarize where we're at so far: we got the HTML tags of all of our websites, we removed the tags and extracted pure string values, and then appended those strings onto the end of the FTP server URL to get an array containing URLs for every state and territory. We now need to repeat this process again, except we're doing it for all 53 states. This is accomplished in much the same way, so I will lay out the code in bulk and explain further.
 
