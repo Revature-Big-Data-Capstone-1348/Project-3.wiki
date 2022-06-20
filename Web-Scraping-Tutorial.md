@@ -1,5 +1,5 @@
-#WEB SCRAPING TUTORIAL
-  by Justin Yeary
+# WEB SCRAPING TUTORIAL
+_by Justin Yeary_
 
 REQUIREMENTS:
    1) [Ammonite scripting package](https://ammonite.io/#ScalaScripts)
