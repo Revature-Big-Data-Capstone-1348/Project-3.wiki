@@ -51,8 +51,8 @@ https://www.census.gov/data/datasets/2000/dec/redistricting.html
 
 - Import the csv file to a database
 
-- The data should be ready for the program once imported to the databse
+- The data should be ready for the program once imported to the database
 
 ## Additional Information
-- Guides for the download process, Access and Excel utilization can be found at:
+- Additional guides and documentation for the download process, as well as Access and Excel utilization can be found at:
   - https://www2.census.gov/programs-surveys/decennial/rdo/about/2020-census-program/Phase3/SupportMaterials/HowToUse_2020Census_PL94-171_MSAccessShells.pdf 
