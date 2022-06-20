@@ -1,5 +1,4 @@
-### Welcome to the Project-3 wiki!
-### MICROSOFT AZURE TUTORIAL:
+# MICROSOFT AZURE TUTORIAL:
 
 The purpose of this tutorial is to instruct a new user who has never used Azure services before what they need to do in order to import their databases onto the Azure cloud, move them onto the Azure-hosted MySQL instance, and then load those databases onto their local machine’s instance of MySQL Workbench for further analysis. We assume that the user already has an Azure account.
 
@@ -30,6 +29,7 @@ b.	Be sure to create a new Resource Group – this will be used by all applicati
 7.	Click next. Under connectivity method choose “Public Access”. Check the box under Firewall Rules. Then click the blue hyperlink that says Add 0.0.0.0+255.255.255.255
 a.	What this does is allow every IP address to be able to added to your firewalls approve list. For production settings this is very bad but for  a class room project, its fine.
 8.	Click Review + Create at bottom of screen and wait. Congratulations!
+
 ## DATA FACTORY
 1.	Click Create a Resource, and search for Data Factory. Click the blue Create button.
 2.	Select the same subscription and resource group as the others. Assign it a name. Click Review + Create on bottom of the screen.
